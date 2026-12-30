@@ -4,16 +4,16 @@ A Python 3.12+ library for local image OCR and PDF extraction. PaddleOCR, Tesser
 
 ## Install with pip
 
-From the EKE-Ops workspace, use Python 3.12 or later in a virtual environment:
+From the NVT-Ops workspace, use Python 3.12 or later in a virtual environment:
 
 ```bash
-python -m pip install ./EKE-Lib-local
+python -m pip install ./NVT-Lib-local
 ```
 
 From inside the library repository, use `python -m pip install .`. For
 development, use `python -m pip install -e ".[test]"` and run
-`python -m pytest`. The distribution name is `eke-ocr-local` and the Python
-import name is `eke_ocr_local`.
+`python -m pytest`. The distribution name is `nvt-ocr-local` and the Python
+import name is `nvt_ocr_local`.
 
 To distribute a wheel internally, run these commands from the library repository
 and copy the resulting `.whl` file to the target environment:
@@ -34,7 +34,7 @@ Reading both properties runs recognition only once.
 import json
 from pathlib import Path
 
-from eke_ocr_local.pdf_passer import PDFPasser
+from nvt_ocr_local.pdf_passer import PDFPasser
 
 result = PDFPasser("document.pdf").extract_text()
 Path("document.md").write_text(result.md, encoding="utf-8")
@@ -59,7 +59,7 @@ to display them. JSON includes the filenames in `metadata.image_names`.
 Install the Tesseract executable and the language data you need on the host. Then use the installed Python adapter:
 
 ```python
-from eke_ocr_local.tesseract import TesseractProvider
+from nvt_ocr_local.tesseract import TesseractProvider
 
 result = TesseractProvider(language="eng").recognize("page.png")
 print(result.md)
@@ -73,7 +73,7 @@ Use `language="vie+eng"` with the corresponding Tesseract language data installe
 From the library repository, run `python -m pip install '.[paddle]'` and see the PaddlePaddle installation instructions for the appropriate CPU or GPU runtime. This adapter targets PaddleOCR 3.x:
 
 ```python
-from eke_ocr_local.paddle import PaddleOCRProvider
+from nvt_ocr_local.paddle import PaddleOCRProvider
 
 result = PaddleOCRProvider(language="en", device="cpu").recognize("page.png")
 print(result.md)
@@ -84,8 +84,8 @@ PaddleOCR may download model files on first use. For an offline deployment, supp
 
 ## Custom and ONNX/TensorRT models
 
-Import `OCRProvider`, `OCRResult` and `TextRegion` from `eke_ocr_local.models`
-and exceptions from `eke_ocr_local.errors`. Each class lives in its own module.
+Import `OCRProvider`, `OCRResult` and `TextRegion` from `nvt_ocr_local.models`
+and exceptions from `nvt_ocr_local.errors`. Each class lives in its own module.
 The package root also exports these classes.
 
 Implement `OCRProvider.recognize()` and return an `OCRResult` with `TextRegion`
@@ -95,13 +95,13 @@ models need an adapter for their preprocessing, output decoding and vocabulary.
 
 ## MinerU GPU OCR
 
-The `eke_ocr_local.mineru` module runs MinerU Basic locally on an NVIDIA GPU.
+The `nvt_ocr_local.mineru` module runs MinerU Basic locally on an NVIDIA GPU.
 On Linux x86-64 the GPU extra selects PyTorch with CUDA 12.8. From this directory,
 install the extra and prepare the model cache once:
 
 ```bash
 export UV_PROJECT_ENVIRONMENT=.venv-mineru
-export MINERU_HOME="$HOME/.cache/eke-mineru"
+export MINERU_HOME="$HOME/.cache/nvt-mineru"
 uv sync --locked --python 3.12 --extra mineru-gpu
 uv run --locked --extra mineru-gpu mineru-models-download --tier basic --small-backend torch
 ```
@@ -110,7 +110,7 @@ Run this example as a Python script. The main guard allows MinerU to launch its
 page-rendering worker processes.
 
 ```python
-from eke_ocr_local.mineru import MinerUProvider
+from nvt_ocr_local.mineru import MinerUProvider
 
 if __name__ == "__main__":
     result = MinerUProvider(device="cuda").recognize("document.pdf")
@@ -120,13 +120,13 @@ if __name__ == "__main__":
 
 The provider accepts PDFs and document images. The JSON includes the page count,
 device, and text regions with zero-based page IDs. Markdown preserves the layout
-from MinerU. Applications using EKE-Core or EKE-Skd can select the installed
+from MinerU. Applications using NVT-Core or NVT-Skd can select the installed
 provider with `OCRConfig(provider="mineru", device="cuda")`.
 
 To use the same module from a GPU-enabled container, start the API with the
-`EKE-Server/compose.gpu.yaml` override. The image includes the local library and
-CUDA dependencies. From EKE-Server, check the container with:
+`NVT-Server/compose.gpu.yaml` override. The image includes the local library and
+CUDA dependencies. From NVT-Server, check the container with:
 
 ```bash
-docker compose -f compose.yaml -f compose.gpu.yaml run --rm --no-deps api python -c "import torch; from eke_ocr_local.mineru import MinerUProvider; print(torch.cuda.get_device_name(), MinerUProvider().device)"
+docker compose -f compose.yaml -f compose.gpu.yaml run --rm --no-deps api python -c "import torch; from nvt_ocr_local.mineru import MinerUProvider; print(torch.cuda.get_device_name(), MinerUProvider().device)"
 ```

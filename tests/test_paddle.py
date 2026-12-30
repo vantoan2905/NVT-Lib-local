@@ -8,8 +8,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from eke_ocr_local import OCRError
-from eke_ocr_local.paddle import PaddleOCRProvider
+from nvt_ocr_local import OCRError
+from nvt_ocr_local.paddle import PaddleOCRProvider
 
 
 def test_paddle_maps_results_and_reuses_engine(tmp_path, monkeypatch):

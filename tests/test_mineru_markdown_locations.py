@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from eke_ocr_local.mineru.markdown_locations import markdown_locations
+from nvt_ocr_local.mineru.markdown_locations import markdown_locations
 
 
 def test_repeated_blocks_match_in_page_order_with_utf16_offsets():

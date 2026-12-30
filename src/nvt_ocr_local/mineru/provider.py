@@ -37,7 +37,7 @@ class MinerUProvider:
             from mineru.parser import ParseResult
             from mineru.render import render_content_list
         except (ImportError, OSError) as exc:
-            raise ProviderUnavailableError("Install eke-ocr-local[mineru-gpu]") from exc
+            raise ProviderUnavailableError("Install nvt-ocr-local[mineru-gpu]") from exc
 
         if not torch.cuda.is_available() or get_device().split(":")[0] != self.device:
             raise ProviderUnavailableError(

@@ -3,9 +3,9 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "eke-ocr-local"
+name = "nvt-ocr-local"
 version = "0.1.0"
-description = "Local OCR providers for EKE Ops"
+description = "Local OCR providers for NVT Ops"
 readme = "README.md"
 license = "LicenseRef-Proprietary"
 license-files = ["LICENSE"]
@@ -14,8 +14,8 @@ dependencies = [
     "marker-pdf>=2.2.1",
 ]
 
-[project.entry-points."eke_ocr_core.providers"]
-mineru = "eke_ocr_local.mineru:create_provider"
+[project.entry-points."nvt_ocr_core.providers"]
+mineru = "nvt_ocr_local.mineru:create_provider"
 
 [project.optional-dependencies]
 mineru-gpu = [
@@ -28,7 +28,7 @@ test = ["pytest>=8,<10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["eke_ocr_local", "eke_ocr_local.*"]
+include = ["nvt_ocr_local", "nvt_ocr_local.*"]
 namespaces = false
 
 [[tool.uv.index]]

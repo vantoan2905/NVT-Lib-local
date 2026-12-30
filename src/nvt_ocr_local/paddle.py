@@ -29,7 +29,7 @@ class PaddleOCRProvider:
             try:
                 from paddleocr import PaddleOCR
             except ImportError as exc:
-                raise ProviderUnavailableError("Install eke-ocr-local[paddle] to use PaddleOCR") from exc
+                raise ProviderUnavailableError("Install nvt-ocr-local[paddle] to use PaddleOCR") from exc
             try:
                 options = dict(self.options)
                 if self.device == "cpu":

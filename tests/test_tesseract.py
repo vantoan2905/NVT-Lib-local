@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from eke_ocr_local import InvalidImageError, OCRError, ProviderUnavailableError
-from eke_ocr_local.tesseract import TesseractProvider
+from nvt_ocr_local import InvalidImageError, OCRError, ProviderUnavailableError
+from nvt_ocr_local.tesseract import TesseractProvider
 
 
 def test_tesseract_parses_tsv_and_passes_path_safely(tmp_path, monkeypatch):

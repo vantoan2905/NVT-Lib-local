@@ -4,9 +4,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from eke_ocr_local import OCRError, OCRResult
-from eke_ocr_local import pdf_passer
-from eke_ocr_local.pdf_passer import PDFPasser
+from nvt_ocr_local import OCRError, OCRResult
+from nvt_ocr_local import pdf_passer
+from nvt_ocr_local.pdf_passer import PDFPasser
 
 
 def test_pdf_returns_both_views_from_one_document(tmp_path, monkeypatch):
